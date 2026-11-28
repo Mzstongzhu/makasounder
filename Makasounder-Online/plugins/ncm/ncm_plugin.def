@@ -1,4 +1,0 @@
-LIBRARY ncm_plugin
-EXPORTS
-    MkPluginInit
-    MkPluginShutdown
