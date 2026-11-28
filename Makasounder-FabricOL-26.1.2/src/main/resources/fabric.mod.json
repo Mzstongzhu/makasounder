@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "makasounder",
+  "version": "${version}",
+  "name": "MAKASOUNDER Music",
+  "description": "在 Minecraft 中播放本地与在线音乐，支持自定义歌单与服务器曲库。",
+  "authors": ["MAKASOUNDER"],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/makasounder/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      {
+        "adapter": "kotlin",
+        "value": "com.makasounder.mcmusic.MakaSounderClient"
+      }
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.1.2",
+    "java": ">=21",
+    "fabric-api": ">=0.155.3",
+    "fabric-language-kotlin": ">=1.14.2"
+  }
+}
