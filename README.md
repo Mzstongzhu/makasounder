@@ -265,6 +265,26 @@ gradle build
 
 ## 服务端
 
+> ### ⚠️ 重要：服务端只是 DEMO，拿回去一定要大改
+>
+> 随附的 Python 服务端**仅用于演示接口与流程**，为了便于阅读刻意省略了所有安全工程细节。
+>
+> **原版不安全，请勿直接用于公网。**
+>
+> | 问题 | DEMO 现状 | 生产必须 |
+> | --- | --- | --- |
+> | 密码存储 | 无盐 SHA-256，彩虹表秒破 | bcrypt / argon2 带盐慢哈希 |
+> | 登录 token | 用户名+时间戳的 MD5，可预测、不过期 | 安全随机 + 过期 + 刷新 |
+> | 传输 | 明文 HTTP | 强制 HTTPS |
+> | 防爆破 | 无 | 登录限流、失败锁定 |
+> | 上传校验 | 只查登录状态 | 校验类型 / 大小 / 魔数 |
+> | 并发 | 单线程 HTTPServer | 多线程 / 反向代理 |
+>
+> **最小上线清单**：上 HTTPS → 换 bcrypt → 加限流 → 校验上传 → 改多线程 → 做备份。
+>
+> 官方服务器（music.makazs.xyz）的架构与加密方式与本 DEMO **不同**，不能直接套用。
+> 详见 `Makasounder-Online/server/README.md` 顶部警告。
+
 服务端在在线版目录的 `server/`，纯 Python 标准库实现，Windows 和 Linux 都能直接跑：
 
 ```bash
@@ -403,6 +423,18 @@ Makasounder-FabricOL-26.1.2/  模组版
 - 音乐通过 Java Sound 独立输出，不跟随游戏音量条。
 - 暂不支持拖动进度条跳转（解码流无法精确定位）。
 
+## 免责声明
+
+使用本软件前请阅读 [**DISCLAIMER.md**](DISCLAIMER.md)。核心要点：
+
+- 本软件按**现状（AS IS）**提供，不附带任何担保；使用风险自负。
+- 本软件**不含任何音乐内容**，仅是一个播放器。你播放的内容，其版权与授权**由你自行负责**。
+- 在线功能是**通用通信能力**：连哪台服务器、上面有什么内容，与你无关也与作者无关。
+- 上传者是上传行为的**唯一责任主体**；服务器运营者须自行建立审核与投诉机制。
+- 插件：作者不审核、不背书第三方插件；插件与主程序同权限，加载风险自负。
+- 服务端 DEMO 存在已知安全缺陷，因直接部署导致的安全事件作者不承担责任。
+- 若你是权利人认为某服务器侵权，请**直接联系该服务器运营者**。
+
 ## 许可证
 
 应用本体无需商用许可，二开全程遵循 WTFPL v2，宽松许可，允许任意用途。
@@ -411,6 +443,14 @@ Copyright © 2026 MakaZS-TonZhoo
 
 This work is free. You can redistribute it and/or modify it under the terms of the Do What The Fuck You Want To Public License, Version 2, as published by Sam Hocevar. See the [LICENSE](https://github.com/Mzstongzhu/makasounder/blob/main/LICENSE) file for more details.
 
-应用内音频解析播放使用 BASS 库，该音频库版权归 Un4seen Developments Ltd. 所有，免费使用完全免费；商用时按照版权方要求，需向 [un4seen](https://www.un4seen.com/) 购买许可证。
+### 第三方组件
 
-模组版内置 [JLayer](http://www.javazoom.net/javalayer/javalayer.html) 用于 MP3 解码，遵循其 LGPL 许可。
+**BASS 音频库**（可选，不分发）：版权归 Un4seen Developments Ltd. 所有，免费使用完全免费；商用时按照版权方要求，需向 [un4seen](https://www.un4seen.com/) 购买许可证。
+
+**JLayer 1.0.1**（模组版内置）：版权归 JavaZOOM 所有，遵循 **LGPL-2.1**。
+
+> 我们以**独立未修改的 jar** 形式打包 JLayer，未做加密或反替换保护，并提供了替换方法、源码获取途径与完整许可证文本。
+> 详见 [**LGPL-NOTICE.md**](LGPL-NOTICE.md) 与 [`third-party/jlayer/`](third-party/jlayer/)。
+> 由于是独立 jar 动态调用，本项目的代码**不需要**改为 LGPL，可继续使用 WTFPL v2。
+
+**Minecraft / Fabric**：Minecraft 版权归 Mojang Studios / Microsoft 所有，Fabric 版权归 FabricMC 所有。本模组为**非官方**作品，与二者无任何关联。

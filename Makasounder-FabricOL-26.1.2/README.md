@@ -137,6 +137,15 @@ Makasounder-FabricOL-26.1.2/
 - 在线播放需要服务器，服务器需为 HTTP（模组客户端与桌面版一致，暂不支持 HTTPS）。
 - 播放失败时会停下并在界面显示原因，不会自动跳过——方便你查看是哪首歌、什么问题。
 
+## 免责声明
+
+使用前请阅读 [**DISCLAIMER.md**](../DISCLAIMER.md)。要点：
+
+- 本模组按**现状（AS IS）**提供，不附带担保，使用风险自负。
+- 模组**不含任何音乐内容**，仅是一个播放器；你播放的内容其版权与授权**由你自行负责**。
+- 本模组为**非官方**作品，与 Mojang Studios、Microsoft、FabricMC **无任何关联**，未获其背书。
+- 在线功能只是**通用通信能力**：连哪台服务器、上面有什么内容，与作者无关。
+
 ## 许可证
 
 应用本体无需商用许可，二开全程遵循 WTFPL v2，宽松许可，允许任意用途。
@@ -145,4 +154,30 @@ Copyright © 2026 MakaZS-TonZhoo
 
 This work is free. You can redistribute it and/or modify it under the terms of the Do What The Fuck You Want To Public License, Version 2, as published by Sam Hocevar. See the [LICENSE](https://github.com/Mzstongzhu/makasounder/blob/main/LICENSE) file for more details.
 
-模组内置 [JLayer](http://www.javazoom.net/javalayer/javalayer.html) 用于 MP3 解码，遵循其 LGPL 许可。
+### JLayer（LGPL-2.1）
+
+模组内置 [JLayer](http://www.javazoom.net/javalayer/javalayer.html) **1.0.1** 用于 MP3 解码，版权归 JavaZOOM 所有，遵循 **LGPL-2.1**。
+
+我们如何遵守 LGPL：
+
+| 义务 | 我们的做法 |
+| --- | --- |
+| 声明 + 附许可证文本 | 本 README + `licenses/LGPL-2.1.txt` + [LGPL-NOTICE.md](../LGPL-NOTICE.md) |
+| 允许替换库版本 | JLayer 以**独立未修改 jar** 打包在 `META-INF/jars/`，可自行替换后重打包 |
+| 提供源码获取途径 | Maven Central `javazoom:jlayer:1.0.1` 及官方发布页 |
+| 不阻碍替换 | 无加密、无混淆、无完整性校验锁定 |
+
+**替换方法**：
+
+```bat
+mkdir work && cd work
+jar xf ..\makasounder-mc-1.0.0.jar
+copy /Y path\to\your\jlayer.jar META-INF\jars\jlayer-1.0.1.jar
+jar cf ..\makasounder-mc-1.0.0-custom.jar *
+```
+
+或改 `build.gradle.kts` 里的 `include(implementation("javazoom:jlayer:..."))` 后重新 `gradle build`。
+
+由于是**独立 jar 动态调用**（非静态链接），本模组代码**不需要**改为 LGPL，可继续使用 WTFPL v2。
+
+完整说明见 [LGPL-NOTICE.md](../LGPL-NOTICE.md)；原始 jar 与许可证文本见仓库 [`third-party/jlayer/`](../third-party/jlayer/)。

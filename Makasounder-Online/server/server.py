@@ -1,18 +1,43 @@
 #!/usr/bin/env python3
 """
-MAKASOUNDER 社区服务器示例（自部署）
+MAKASOUNDER 社区服务器 —— 仅供学习参考的 DEMO
 
-特点：
+======================================================================
+  ⚠️  安全警告：这是一个 DEMO，不是生产级服务端！ ⚠️
+
+  如果你要把它拿去实际运营，**必须进行大幅改写**。当前实现为了
+  便于阅读，刻意回避了所有安全工程细节，至少存在以下问题：
+
+   1. 用户密码使用「无盐 SHA-256」存储 —— 一旦 users.json 泄露，
+      弱密码可被彩虹表瞬间还原。生产环境必须用 bcrypt / argon2
+      等带盐慢哈希。
+   2. 登录 token 仅保存在内存、且是「用户名+时间戳的 MD5」——
+      可预测，服务重启即失效，且没有过期机制。
+   3. 全部走明文 HTTP，没有 TLS；密码和 token 在网络上裸奔。
+   4. 没有限流、没有防爆破、没有 CSRF/防盗链，任何人可无限刷接口。
+   5. 上传接口只检查登录状态，不校验文件类型/大小/内容，
+      存在被塞入恶意文件的风险。
+   6. 路径拼接未做严格规范化，仍有目录穿越的隐患。
+   7. 单线程 HTTPServer，一个慢连接就能拖住整个服务。
+   8. 没有日志审计、没有备份、没有健康检查。
+
+  → 结论：拿回去**一定要大改**。
+    正式部署请务必：上 HTTPS、换 bcrypt/argon2、加限流、
+    加文件校验、改成多线程/反向代理、做备份与监控。
+======================================================================
+
+功能概览（DEMO 层面）：
 - 纯 Python 标准库，无第三方依赖
 - 扫描 music/ 目录下的音频文件作为曲库
 - 自动读取 ID3v1/v2 标签、时长
 - 提供搜索、下载、歌词、封面、登录/注册接口
-- 用户信息保存在 users.json（明文，仅用于演示）
+- 歌词多版本与点赞
+- 上传待审核目录
 
 运行：
     python server.py [--port 8080] [--music ./music]
 
-客户端在「设置」中填入 http://你的IP:8080 即可连接。
+客户端在「工具 → 服务器设置」中填入 http://你的IP:8080 即可连接。
 """
 
 import os
@@ -646,11 +671,25 @@ def main():
     os.makedirs(UPLOAD_DIR, exist_ok=True)
     os.makedirs(LYRICS_DIR, exist_ok=True)
     refresh_library()
-    print(f"MAKASOUNDER 社区服务器")
+    print(f"MAKASOUNDER 社区服务器（DEMO）")
     print(f"  音乐目录: {os.path.abspath(MUSIC_DIR)}")
     print(f"  端口: {PORT}")
     print(f"  公开模式: {'是（无需登录）' if PUBLIC_MODE else '否（需要登录）'}")
     print(f"  访问: http://127.0.0.1:{PORT}/api/ping")
+    print()
+    print("=" * 68)
+    print("  ⚠️  演示用 DEMO —— 拿回去部署前必须大改！")
+    print()
+    print("  已知不安全点（务必自行修复）：")
+    print("    · 密码无盐 SHA-256 存储   → 换 bcrypt / argon2")
+    print("    · token 可预测且不过期     → 换安全随机 + 过期机制")
+    print("    · 纯明文 HTTP            → 必须上 HTTPS")
+    print("    · 无限流 / 防爆破          → 加限流与审计")
+    print("    · 上传不校验文件内容       → 加类型与大小校验")
+    print("    · 单线程 HTTPServer       → 换多线程 / 反向代理")
+    print()
+    print("  详细说明见文件头注释与 README.md。")
+    print("=" * 68)
     print()
 
     server = HTTPServer(("0.0.0.0", PORT), Handler)

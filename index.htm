@@ -26,7 +26,6 @@
         line-height: 1.7;
         background: #fff;
       }
-
       .page-wrap {
         display: flex;
         align-items: flex-start;
@@ -36,7 +35,6 @@
         margin: 0 auto;
         padding: 32px 16px 48px;
       }
-
       .toc {
         flex: 0 0 232px;
         width: 232px;
@@ -76,12 +74,7 @@
       .toc a.is-active { color: #0969da; background-color: #eef4ff; font-weight: 600; }
       .toc ul ul a { padding-left: 20px; font-size: 12.5px; color: #6e7781; }
 
-      .content {
-        flex: 1 1 auto;
-        min-width: 0;
-        max-width: 100%;
-      }
-
+      .content { flex: 1 1 auto; min-width: 0; max-width: 100%; }
       .content h1, .content h2, .content h3, .content h4 {
         margin-top: 28px;
         margin-bottom: 16px;
@@ -92,12 +85,9 @@
       .content h2 { font-size: 1.5em; border-bottom: 1px solid #eaecef; padding-bottom: .3em; }
       .content h3 { font-size: 1.25em; }
       .content h4 { font-size: 1em; }
-
       .content p { margin: 0 0 16px; }
-
       .content a { color: #0969da; text-decoration: none; }
       .content a:hover { text-decoration: underline; }
-
       .content blockquote {
         margin: 0 0 16px;
         padding: 0 1em;
@@ -105,11 +95,9 @@
         border-left: .25em solid #d1d9e0;
       }
       .content blockquote p { margin: 8px 0; }
-
       .content ul, .content ol { margin: 0 0 16px; padding-left: 2em; }
       .content li { margin: 4px 0; }
       .content li > ul, .content li > ol { margin: 4px 0; }
-
       .content code {
         padding: .2em .4em;
         margin: 0;
@@ -127,13 +115,7 @@
         background-color: #f6f8fa;
         border-radius: 6px;
       }
-      .content pre code {
-        padding: 0;
-        background: transparent;
-        font-size: 100%;
-        white-space: pre;
-      }
-
+      .content pre code { padding: 0; background: transparent; font-size: 100%; white-space: pre; }
       .content table {
         display: block;
         width: 100%;
@@ -144,10 +126,7 @@
         border-spacing: 0;
         border-collapse: collapse;
       }
-      .content table th, .content table td {
-        padding: 6px 13px;
-        border: 1px solid #d1d9e0;
-      }
+      .content table th, .content table td { padding: 6px 13px; border: 1px solid #d1d9e0; }
       .content table th { font-weight: 600; background: #f6f8fa; }
       .content table tr:nth-child(2n) { background-color: #f6f8fa; }
 
@@ -212,11 +191,15 @@
             <li><a href="#目录">目录</a></li>
             <li><a href="#配置文件">配置文件</a></li>
             <li><a href="#已知限制">已知限制</a></li>
-            <li><a href="#许可证">许可证</a></li>
+            <li><a href="#免责声明">免责声明</a></li>
+            <li><a href="#许可证">许可证</a>
+              <ul>
+                <li><a href="#第三方组件">第三方组件</a></li>
+              </ul>
+            </li>
           </ul>
         </nav>
       </aside>
-
       <main class="content markdown-body">
         <h1 id="makasounder">MAKASOUNDER</h1>
 
@@ -361,24 +344,24 @@
       <li><strong>侧边栏导航式布局</strong>：左侧是「主页 / 曲库 / 搜索 / 上传」以及「添加音乐 / 添加文件夹 / 清空 / 设置」，右侧是播放区、播放列表和歌词区。</li>
       <li><strong>曲库页</strong>：直接浏览服务器整个曲库，每页 100 首，支持上一页 / 下一页，双击即可在线播放。</li>
       <li><strong>「工具 → 在线搜索歌曲...」</strong>（<code class="language-plaintext highlighter-rouge">Ctrl+F</code>）：搜索、流式播放、下载并加入播放列表。</li>
-        <ul>
+      <ul>
         <li>「搜索」：按关键词搜。</li>
         <li>「流式播放」：选中结果直接开播，先听为快。</li>
         <li>「下载并加入列表」：下载完直接追加到播放列表。</li>
         </ul>
       <li><strong>「工具 → 上传音乐...」</strong>（<code class="language-plaintext highlighter-rouge">Ctrl+U</code>）：选一个音频文件，提交审核。不是传完就进曲库，要服主审核。</li>
       <li><strong>「工具 → 服务器设置...」</strong>：配置服务器地址、用户名、密码；支持测试连接、登录、注册、退出登录。</li>
-        <ul>
+      <ul>
         <li>公开服务器不用登录也能搜、能播。</li>
         <li>私有服务器就老老实实登录或注册。</li>
         </ul>
       <li><strong>在线歌词版本</strong>：一首歌可以有多份歌词，自动显示<strong>点赞最多</strong>的那一份；点赞数相同则用<strong>上传时间最早</strong>的。</li>
-        <ul>
+      <ul>
         <li>「歌词版本」按钮：查看全部版本（含作者、赞数、上传时间），可切换到任意版本，也可点赞。</li>
         <li>「上传歌词」按钮：基于当前歌词编辑后提交，其他用户可见并可点赞。</li>
         </ul>
       <li><strong>插件系统</strong>：把第三方 DLL 放进 exe 同目录的 <code class="language-plaintext highlighter-rouge">plugins\</code>，就可在侧边栏生成按钮、控制播放、读取播放列表、自建界面。</li>
-        <ul>
+      <ul>
         <li>菜单「工具 → 插件管理...」触发加载，加载后插件按钮排在侧边栏。</li>
         <li>⚠️ 插件是第三方 DLL，<strong>与主程序同权限</strong>，能读写文件、联网、执行任意代码。只加载你信任来源的插件，程序加载前会明确提示。</li>
         <li>插件开发说明见 <code class="language-plaintext highlighter-rouge">plugins/README.md</code>，含 ABI 头文件与最小示例。</li>
@@ -539,7 +522,7 @@ gradle build</code></pre>
 
       <li>点“添加音乐”或“添加文件夹”，也可以把文件 / 文件夹直接拖进主窗口。</li>
       <li>启动时会自动扫描程序所在目录，把音频加入播放列表。目录太大也可以在“工具 → 扫描软件目录音频”手动重扫。</li>
-        <ul>
+      <ul>
         <li>扫描范围是 exe 所在目录及其子目录，只追加还没在列表里的文件。</li>
         <li>一次发现超过 200 首新文件会先弹窗确认；选“否”就这次不导入。</li>
         </ul>
@@ -604,7 +587,7 @@ gradle build</code></pre>
         <p>播放一首在线歌曲时，会自动拉取这首歌<strong>点赞最多</strong>的歌词；赞数相同就用<strong>上传时间最早</strong>的那份。</p>
 
       <li>点「歌词版本」：看到这首歌的所有歌词版本，列表显示 <code class="language-plaintext highlighter-rouge">👍 赞数 · 作者 · 上传时间</code>。</li>
-        <ul>
+      <ul>
         <li>选中某个版本点「使用此版本」即可切换。</li>
         <li>点「点赞」给自己认可的版本投一票，点第二次取消。</li>
         </ul>
@@ -627,6 +610,23 @@ gradle build</code></pre>
         <p>在线版本身也是完整的离线播放器：不配置服务器时，本地功能照常可用；只是搜不了在线曲库，也传不了歌。</p>
 
         <h2 id="服务端">服务端</h2>
+
+        <blockquote>
+          <p>### ⚠️ 重要：服务端只是 DEMO，拿回去一定要大改</p>
+          <p>随附的 Python 服务端<strong>仅用于演示接口与流程</strong>，为了便于阅读刻意省略了所有安全工程细节。</p>
+          <p><strong>原版不安全，请勿直接用于公网。</strong></p>
+          <p>| 问题 | DEMO 现状 | 生产必须 |</p>
+          <p>| --- | --- | --- |</p>
+          <p>| 密码存储 | 无盐 SHA-256，彩虹表秒破 | bcrypt / argon2 带盐慢哈希 |</p>
+          <p>| 登录 token | 用户名+时间戳的 MD5，可预测、不过期 | 安全随机 + 过期 + 刷新 |</p>
+          <p>| 传输 | 明文 HTTP | 强制 HTTPS |</p>
+          <p>| 防爆破 | 无 | 登录限流、失败锁定 |</p>
+          <p>| 上传校验 | 只查登录状态 | 校验类型 / 大小 / 魔数 |</p>
+          <p>| 并发 | 单线程 HTTPServer | 多线程 / 反向代理 |</p>
+          <p><strong>最小上线清单</strong>：上 HTTPS → 换 bcrypt → 加限流 → 校验上传 → 改多线程 → 做备份。</p>
+          <p>官方服务器（music.makazs.xyz）的架构与加密方式与本 DEMO <strong>不同</strong>，不能直接套用。</p>
+          <p>详见 <code class="language-plaintext highlighter-rouge">Makasounder-Online/server/README.md</code> 顶部警告。</p>
+        </blockquote>
 
         <p>服务端在在线版目录的 <code class="language-plaintext highlighter-rouge">server/</code>，纯 Python 标准库实现，Windows 和 Linux 都能直接跑：</p>
 
@@ -758,6 +758,18 @@ Makasounder-FabricOL-26.1.2/  模组版
       <li>音乐通过 Java Sound 独立输出，不跟随游戏音量条。</li>
       <li>暂不支持拖动进度条跳转（解码流无法精确定位）。</li>
 
+        <h2 id="免责声明">免责声明</h2>
+
+        <p>使用本软件前请阅读 <a href="DISCLAIMER.md"><strong>DISCLAIMER.md</strong></a>。核心要点：</p>
+
+      <li>本软件按<strong>现状（AS IS）</strong>提供，不附带任何担保；使用风险自负。</li>
+      <li>本软件<strong>不含任何音乐内容</strong>，仅是一个播放器。你播放的内容，其版权与授权<strong>由你自行负责</strong>。</li>
+      <li>在线功能是<strong>通用通信能力</strong>：连哪台服务器、上面有什么内容，与你无关也与作者无关。</li>
+      <li>上传者是上传行为的<strong>唯一责任主体</strong>；服务器运营者须自行建立审核与投诉机制。</li>
+      <li>插件：作者不审核、不背书第三方插件；插件与主程序同权限，加载风险自负。</li>
+      <li>服务端 DEMO 存在已知安全缺陷，因直接部署导致的安全事件作者不承担责任。</li>
+      <li>若你是权利人认为某服务器侵权，请<strong>直接联系该服务器运营者</strong>。</li>
+
         <h2 id="许可证">许可证</h2>
 
         <p>应用本体无需商用许可，二开全程遵循 WTFPL v2，宽松许可，允许任意用途。</p>
@@ -766,9 +778,19 @@ Makasounder-FabricOL-26.1.2/  模组版
 
         <p>This work is free. You can redistribute it and/or modify it under the terms of the Do What The Fuck You Want To Public License, Version 2, as published by Sam Hocevar. See the <a href="https://github.com/Mzstongzhu/makasounder/blob/main/LICENSE">LICENSE</a> file for more details.</p>
 
-        <p>应用内音频解析播放使用 BASS 库，该音频库版权归 Un4seen Developments Ltd. 所有，免费使用完全免费；商用时按照版权方要求，需向 <a href="https://www.un4seen.com/">un4seen</a> 购买许可证。</p>
+        <h3 id="第三方组件">第三方组件</h3>
 
-        <p>模组版内置 <a href="http://www.javazoom.net/javalayer/javalayer.html">JLayer</a> 用于 MP3 解码，遵循其 LGPL 许可。</p>
+        <p><strong>BASS 音频库</strong>（可选，不分发）：版权归 Un4seen Developments Ltd. 所有，免费使用完全免费；商用时按照版权方要求，需向 <a href="https://www.un4seen.com/">un4seen</a> 购买许可证。</p>
+
+        <p><strong>JLayer 1.0.1</strong>（模组版内置）：版权归 JavaZOOM 所有，遵循 <strong>LGPL-2.1</strong>。</p>
+
+        <blockquote>
+          <p>我们以<strong>独立未修改的 jar</strong> 形式打包 JLayer，未做加密或反替换保护，并提供了替换方法、源码获取途径与完整许可证文本。</p>
+          <p>详见 <a href="LGPL-NOTICE.md"><strong>LGPL-NOTICE.md</strong></a> 与 <a href="third-party/jlayer/"><code class="language-plaintext highlighter-rouge">third-party/jlayer/</code></a>。</p>
+          <p>由于是独立 jar 动态调用，本项目的代码<strong>不需要</strong>改为 LGPL，可继续使用 WTFPL v2。</p>
+        </blockquote>
+
+        <p><strong>Minecraft / Fabric</strong>：Minecraft 版权归 Mojang Studios / Microsoft 所有，Fabric 版权归 FabricMC 所有。本模组为<strong>非官方</strong>作品，与二者无任何关联。</p>
 
       </main>
     </div>

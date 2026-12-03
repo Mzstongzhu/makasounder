@@ -158,6 +158,26 @@ MAKASOUNDER-OL.exe --float
 
 ## 服务端
 
+> ### ⚠️ 重要：服务端只是 DEMO，拿回去一定要大改
+>
+> 随附的 Python 服务端**仅用于演示接口与流程**，为了便于阅读刻意省略了所有安全工程细节。
+>
+> **原版不安全，请勿直接用于公网。**
+>
+> | 问题 | DEMO 现状 | 生产必须 |
+> | --- | --- | --- |
+> | 密码存储 | 无盐 SHA-256，彩虹表秒破 | bcrypt / argon2 带盐慢哈希 |
+> | 登录 token | 用户名+时间戳的 MD5，可预测、不过期 | 安全随机 + 过期 + 刷新 |
+> | 传输 | 明文 HTTP | 强制 HTTPS |
+> | 防爆破 | 无 | 登录限流、失败锁定 |
+> | 上传校验 | 只查登录状态 | 校验类型 / 大小 / 魔数 |
+> | 并发 | 单线程 HTTPServer | 多线程 / 反向代理 |
+>
+> **最小上线清单**：上 HTTPS → 换 bcrypt → 加限流 → 校验上传 → 改多线程 → 做备份。
+>
+> 官方服务器（music.makazs.xyz）的架构与加密方式与本 DEMO **不同**，不能直接套用。
+> 详见 [`server/README.md`](server/README.md) 顶部警告，以及源码 `server.py` 文件头注释。
+
 服务端在 `server/`，纯 Python 标准库实现，Windows 和 Linux 都能直接跑：
 
 ```bash
@@ -224,6 +244,17 @@ Makasounder-Online/
 - 临时无标签副本放在 `%TEMP%\MAKASOUNDER`，切歌或退出时删除。
 - 不支持托盘图标、封面联网获取。
 
+## 免责声明
+
+使用前请阅读 [**DISCLAIMER.md**](../DISCLAIMER.md)。要点：
+
+- 本软件按**现状（AS IS）**提供，不附带担保，使用风险自负。
+- 软件**不含任何音乐内容**，仅是一个播放器；你播放的内容其版权与授权**由你自行负责**。
+- 在线功能只是**通用通信能力**：连哪台服务器、上面有什么内容，与作者无关。
+- 上传者是上传行为的**唯一责任主体**；服务器运营者须自建审核与投诉机制。
+- **服务端 DEMO 存在已知安全缺陷**，因直接部署导致的安全事件作者不承担责任。
+- 若你是权利人认为某服务器侵权，请**直接联系该服务器运营者**。
+
 ## 许可证
 
 应用本体无需商用许可，二开全程遵循 WTFPL v2，宽松许可，允许任意用途。
@@ -232,4 +263,4 @@ Copyright © 2026 MakaZS-TonZhoo
 
 This work is free. You can redistribute it and/or modify it under the terms of the Do What The Fuck You Want To Public License, Version 2, as published by Sam Hocevar. See the [LICENSE](https://github.com/Mzstongzhu/makasounder/blob/main/LICENSE) file for more details.
 
-应用内音频解析播放使用 BASS 库，该音频库版权归 Un4seen Developments Ltd. 所有，免费使用完全免费；商用时按照版权方要求，需向 [un4seen](https://www.un4seen.com/) 购买许可证。
+应用内音频解析播放使用 BASS 库（可选，不分发），该音频库版权归 Un4seen Developments Ltd. 所有，免费使用完全免费；商用时按照版权方要求，需向 [un4seen](https://www.un4seen.com/) 购买许可证。
