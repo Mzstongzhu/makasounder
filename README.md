@@ -15,7 +15,7 @@
 你说的对，但是 MAKASOUNDER 是一个纯 Win32 的轻量音乐播放器，面向 Windows 7 / 10 / 11（32 位优先）。没有 Electron，没有 WebView，没有持续自绘刷新；主界面、播放列表、歌词、设置和歌词制作器全部使用系统原生控件。
 
 现在项目包含**三个**版本，可以直接点击下载，或者点此下载其源码 [ZIP 包](https://github.com/Mzstongzhu/makasounder/archive/refs/tags/1.0.0.1.zip) 或 [tar 包](https://github.com/Mzstongzhu/makasounder/archive/refs/tags/1.0.0.1.tar.gz)：
-
+**软件由AI辅助开发 虽然AI率比较高但不是完全使用AI 测试、构建、上传Git等仍然由人类开发者完成**~~这么一说好像我没干啥啊~~
 - [**MAKASOUNDER（离线版）**](https://github.com/Mzstongzhu/makasounder/releases/download/1.0.0.1/MAKASOUNDER.exe)：纯本地播放器，不联网、不上传任何数据。
 - [**MAKASOUNDER-OL（在线版）**](https://github.com/Mzstongzhu/makasounder/releases/download/1.0.0.1/MAKASOUNDER-OL.exe)：在离线版全部功能之上，增加服务器曲库、在线搜索、流式播放、下载缓存、上传审核、在线歌词版本与点赞、插件系统。
 - [**MAKASOUNDER-FabricOL（模组版）**](https://github.com/Mzstongzhu/makasounder/releases/download/1.0.0.1/makasounder-mc-1.0.0.jar)：Minecraft **26.1.2 + Fabric 0.20.1** 的客户端模组，把同一套音乐播放搬进游戏。
